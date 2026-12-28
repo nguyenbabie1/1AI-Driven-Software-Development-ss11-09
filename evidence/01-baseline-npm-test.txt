@@ -1,0 +1,12 @@
+Command: npm test (baseline before adding tests, commit 905205f)
+
+> test
+> node --test
+
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0

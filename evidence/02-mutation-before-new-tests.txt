@@ -1,0 +1,8 @@
+Thử làm hỏng TRƯỚC khi thêm test giữ hành vi:
+- Vị trí làm hỏng: server/index.js — bỏ lọc `WHERE b.owner = ?` ở `GET /api/bookings?owner=...` (luôn trả về toàn bộ lịch của mọi người).
+- Lệnh chạy: npm test
+- Kết quả:
+  # tests 9
+  # pass 9
+  # fail 0
+- Kết luận: Bộ test cũ vẫn XANH 9/9 dù API lọc theo owner đã bị hỏng hoàn toàn. Đã khôi phục server/index.js bằng `git checkout -- server/index.js`.

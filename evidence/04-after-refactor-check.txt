@@ -1,0 +1,24 @@
+Command: npm test (sau khi tách server/bookings.js từ server/index.js)
+Exit code: 0
+
+> test
+> node --test
+
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# duration_ms 4013.8858
+
+=== git status (ngay sau khi tách tệp, trước khi thêm tài liệu nộp bài) ===
+On branch master
+Changes not staged for commit:
+	modified:   server/index.js
+
+Untracked files:
+	server/bookings.js
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+=== git diff --stat -- tests ===
+(EMPTY - không có thay đổi nào trong tests/)

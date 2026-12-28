@@ -1,0 +1,32 @@
+Command: npm test (sau khi thêm tests/bookings-behavior.test.js, trước khi tách server/bookings.js)
+
+> test
+> node --test
+
+ok 1..9  - tests/booking-basics.test.js (9 pass)
+ok 10    - GET /api/bookings?owner=... chỉ trả về lịch của đúng người đặt
+ok 11    - POST /api/bookings lặp hàng tuần từ chối số tuần ngoài khoảng 2..12 với mã 400
+ok 12    - POST /api/bookings lặp hàng tuần với skipConflicts=true bỏ qua tuần trùng và chỉ lưu tuần trống
+ok 13    - PATCH /api/bookings/:id/cancel với scope=following hủy từ buổi được chọn trở đi và giữ buổi trước đó
+
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# duration_ms 2483.3557
+
+=== Kiểm chứng làm hỏng từng chỗ (4/4 đều làm test mới BÁO ĐỎ) ===
+1. Mutation 1 (bỏ lọc owner):
+   not ok 1 - GET /api/bookings?owner=... chỉ trả về lịch của đúng người đặt (AssertionError)
+   # tests 4, # pass 3, # fail 1
+2. Mutation 2 (cho phép weeks=1):
+   not ok 2 - POST /api/bookings lặp hàng tuần từ chối số tuần ngoài khoảng 2..12 với mã 400 (AssertionError)
+   # tests 4, # pass 3, # fail 1
+3. Mutation 3 (bỏ skipConflicts=true):
+   not ok 3 - POST /api/bookings lặp hàng tuần với skipConflicts=true bỏ qua tuần trùng và chỉ lưu tuần trống (AssertionError)
+   # tests 4, # pass 3, # fail 1
+4. Mutation 4 (vô hiệu hóa scope=following):
+   not ok 4 - PATCH /api/bookings/:id/cancel với scope=following hủy từ buổi được chọn trở đi và giữ buổi trước đó (AssertionError)
+   # tests 4, # pass 3, # fail 1
+
+Đã khôi phục server/index.js và commit bộ test mới tại commit 390e5ff.
